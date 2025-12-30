@@ -1,0 +1,11 @@
+# Core dependencies
+pyshark>=0.6
+requests>=2.31.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Optional dependencies for advanced features
+# Uncomment as needed:
+# redis>=5.0.0  # For caching
+# flask>=3.0.0  # For web interface
+# plotly>=5.18.0  # For visualizations

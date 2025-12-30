@@ -1,0 +1,136 @@
+# PCAP File Threat Analyzer Configuration
+
+# Application settings
+app:
+  name: "PCAP Threat Analyzer"
+  version: "2.0.0"
+  debug: false
+
+# Analysis settings
+analysis:
+  # Protocols to analyze
+  protocols:
+    - dhcp
+    - http
+    - dns
+    - tls
+    - smtp
+
+  # Suspicious top-level domains to flag
+  suspicious_tlds:
+    - .top
+    - .tk
+    - .ml
+    - .ga
+    - .cf
+    - .gq
+    - .xyz
+    - .club
+
+  # Maximum packet size to process (bytes)
+  max_packet_size: 65535
+
+  # Maximum number of packets to analyze (0 = unlimited)
+  max_packets: 0
+
+  # Enable multi-threading for better performance
+  multi_threading: true
+  max_workers: 4
+
+# Threat Intelligence settings
+threat_intel:
+  # Enable/disable threat intelligence lookups
+  enabled: true
+
+  # Cache settings for API responses
+  cache:
+    enabled: true
+    ttl: 3600  # Time to live in seconds (1 hour)
+
+  # API rate limiting
+  rate_limit:
+    enabled: true
+    calls_per_minute: 60
+
+  # Threat intelligence providers
+  providers:
+    abuseipdb:
+      enabled: true
+      api_key_env: "ABUSEIPDB_API_KEY"
+      max_age_days: 90
+
+    virustotal:
+      enabled: false
+      api_key_env: "VIRUSTOTAL_API_KEY"
+
+    otx:
+      enabled: false
+      api_key_env: "OTX_API_KEY"
+
+# Detection rules
+detection:
+  # Domain characteristics that indicate suspicion
+  domain_checks:
+    min_subdomain_length: 15
+    min_numeric_sequence: 4
+    min_random_string: 10
+
+  # Abuse score thresholds
+  abuse_thresholds:
+    highly_malicious: 50
+    potentially_malicious: 15
+    report_count_high: 10
+    report_count_medium: 5
+
+# Output and reporting
+output:
+  # Output formats to generate
+  formats:
+    - console
+    - json
+    - html
+
+  # Where to save reports
+  report_dir: "./reports"
+
+  # Logging settings
+  logging:
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+    log_dir: "./logs"
+    log_file: "pcap_analyzer.log"
+    max_size_mb: 10
+    backup_count: 5
+
+  # Color output in console
+  colorize: true
+
+  # Timestamp format
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+
+# File handling
+files:
+  # Allowed PCAP file extensions
+  allowed_extensions:
+    - .pcap
+    - .pcapng
+    - .cap
+
+  # Maximum file size to process (MB, 0 = unlimited)
+  max_file_size_mb: 500
+
+  # Temporary file directory
+  temp_dir: "/tmp/pcap_analyzer"
+
+# Security settings
+security:
+  # Validate file paths to prevent directory traversal
+  validate_paths: true
+
+  # Sanitize user inputs
+  sanitize_inputs: true
+
+  # Maximum API retry attempts
+  max_api_retries: 3
+
+  # API timeout (seconds)
+  api_timeout: 10
